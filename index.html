@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bunnuh Stuff</title>
+<meta name="description" content="Random stuff made by Bunnuh.">
+<meta name="theme-color" content="#8800ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bunnuh Stuff">
+<style>
+  :root { --purple:#8800ff; --ink:#05030f; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; background:var(--ink); color:#fff;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+  #bg { position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; }
+  header { position:sticky; top:0; z-index:5; background:var(--purple);
+    padding: calc(env(safe-area-inset-top,0px) + 14px) 16px 14px;
+    display:flex; justify-content:center; box-shadow:0 6px 30px rgba(136,0,255,.55); }
+  header svg { width:min(560px, 88vw); height:auto; display:block; }
+  main { position:relative; z-index:1; display:flex; flex-wrap:wrap; justify-content:center;
+    gap:44px 40px; padding:64px 24px calc(64px + env(safe-area-inset-bottom,0px)); }
+  a.game { width:150px; text-align:center; color:#fff; text-decoration:none; font-weight:700; font-size:1.05rem; }
+  a.game img { width:150px; height:150px; border-radius:24%; display:block; margin:0 auto 12px; object-fit:cover;
+    box-shadow:0 8px 28px rgba(0,0,0,.55); transition:transform .2s, box-shadow .2s; }
+  a.game:hover img, a.game:focus-visible img { transform:scale(1.07); box-shadow:0 10px 36px rgba(120,80,255,.7); }
+  a.game:focus-visible { outline:3px solid #fff; outline-offset:6px; border-radius:20px; }
+  #music { position:fixed; right:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    z-index:6; width:48px; height:48px; border-radius:50%; border:0; background:var(--purple); color:#fff; cursor:pointer;
+    display:grid; place-items:center; box-shadow:0 4px 20px rgba(136,0,255,.6); }
+  #music:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  #music svg { width:24px; height:24px; }
+  #music .off { display:none; } #music.muted .on { display:none; } #music.muted .off { display:block; }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<header>
+  <svg viewBox="40 80 1440 250" role="img" aria-label="Bunnuh Stuff" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bunnuh -->
+    <path d="M70 118V294M70 118H140A44 44 0 0 1 140 206H70M140 206H150A44 44 0 0 1 150 294H70"/>
+    <path d="M250 183V262A32 32 0 0 0 314 262V183"/>
+    <path d="M374 294V215A32 32 0 0 1 438 215V294"/>
+    <path d="M498 294V215A32 32 0 0 1 562 215V294"/>
+    <path d="M622 183V262A32 32 0 0 0 686 262V183"/>
+    <path d="M746 113V294M746 215A32 32 0 0 1 810 215V294"/>
+    <!-- Stuff -->
+    <g transform="translate(-64 0)"><path d="M1048 150C1040 128 1022 118 1002 118C972 118 956 138 956 160C956 186 976 196 1002 206C1030 216 1050 226 1050 250C1050 274 1030 294 1000 294C978 294 958 284 950 262"/></g>
+    <path d="M1068 118V264A30 30 0 0 0 1098 294M1038 183H1098"/>
+    <path d="M1158 183V262A32 32 0 0 0 1222 262V183"/>
+    <path d="M1302 294V150A32 32 0 0 1 1334 118H1342M1278 183H1330"/>
+    <path d="M1396 294V150A32 32 0 0 1 1428 118H1436M1372 183H1424"/>
+  </svg>
+</header>
+
+<main>
+  <a class="game" href="https://bunnuhstuff.github.io/VoiceEffect/" target="_blank" rel="noopener">
+    <img src="icons/voice.png" alt="">Voice Effect
+  </a>
+  <a class="game" href="https://my-talking-fox--bunnuhplus.on.websim.com/?v=97" target="_blank" rel="noopener">
+    <img src="icons/fox.png" alt="">My Talking Fox
+  </a>
+</main>
+
+<audio id="bgm" src="audio/underground.mp3" loop preload="auto"></audio>
+<button id="music" type="button" aria-label="Toggle music" title="Toggle music">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
+<script>
+// Rows of glowing blue→purple orbs, filling the screen and scrolling diagonally to the top right forever
+const cv = document.getElementById("bg"), ctx = cv.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const N = 18, SP = 128, GAP = 96, M = 120;   // hue steps, sprite size, orb spacing, wrap margin
+const sprites = [];
+for (let i = 0; i < N; i++) {
+  const c = document.createElement("canvas"); c.width = c.height = SP;
+  const g = c.getContext("2d"), h = 222 + 72 * i / (N - 1);
+  const rg = g.createRadialGradient(SP/2, SP/2, 0, SP/2, SP/2, SP/2);
+  rg.addColorStop(0, `hsla(${h},100%,88%,1)`);
+  rg.addColorStop(.12, `hsla(${h},100%,68%,.9)`);
+  rg.addColorStop(.35, `hsla(${h},100%,52%,.32)`);
+  rg.addColorStop(1, `hsla(${h},100%,40%,0)`);
+  g.fillStyle = rg; g.fillRect(0, 0, SP, SP); sprites.push(c);
+}
+let W, H, dpr, orbs = [], bgGrad;
+function build() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  bgGrad = ctx.createLinearGradient(0, H, W, 0);
+  bgGrad.addColorStop(0, "#02030a"); bgGrad.addColorStop(.55, "#070418"); bgGrad.addColorStop(1, "#0d0524");
+  orbs = [];
+  const cols = Math.ceil((W + 2*M) / GAP), rows = Math.ceil((H + 2*M) / GAP);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) orbs.push({
+    x: c * GAP + (r % 2 ? GAP / 2 : 0) + (Math.random() - .5) * 30,
+    y: r * GAP + (Math.random() - .5) * 30,
+    r: 26 + Math.random() * 34, ph: Math.random() * 6.28, sp: .4 + Math.random() * .8
+  });
+  orbs.cols = cols * GAP; orbs.rows = rows * GAP;
+}
+const mod = (a, n) => ((a % n) + n) % n;
+function frame(ms) {
+  const t = ms / 1000, off = still ? 0 : t * 24;   // px/sec toward the top right
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = "lighter";
+  for (const o of orbs) {
+    const x = mod(o.x + off, orbs.cols) - M, y = mod(o.y - off, orbs.rows) - M;
+    const pulse = 1 + .4 * Math.sin(t * o.sp + o.ph) * (still ? 0 : 1), r = o.r * pulse * 1.8;
+    const f = (x / W + (1 - y / H)) / 2 * .8 + .1 + .12 * Math.sin(t * .25 + o.ph);
+    ctx.globalAlpha = .55 + .25 * Math.sin(t * o.sp + o.ph);
+    ctx.drawImage(sprites[Math.max(0, Math.min(N - 1, Math.round(f * (N - 1))))], x - r, y - r, r * 2, r * 2);
+  }
+  ctx.globalAlpha = 1;
+  if (!still) requestAnimationFrame(frame);
+}
+addEventListener("resize", () => { build(); if (still) frame(0); });
+build(); requestAnimationFrame(frame);
+
+// Background music: browsers block autoplay, so it starts on the first tap/click
+const bgm = document.getElementById("bgm"), btn = document.getElementById("music");
+bgm.volume = .6;
+let wantMusic = true;
+try { wantMusic = localStorage.getItem("bunnuhMusic") !== "off"; } catch (e) {}
+function paint() { btn.classList.toggle("muted", bgm.paused); }
+function tryPlay() { if (wantMusic) bgm.play().then(paint).catch(paint); }
+btn.addEventListener("click", e => {
+  e.stopPropagation();
+  pausedByLeaving = false;
+  wantMusic = bgm.paused;
+  try { localStorage.setItem("bunnuhMusic", wantMusic ? "on" : "off"); } catch (er) {}
+  wantMusic ? bgm.play() : bgm.pause();
+});
+bgm.addEventListener("play", paint); bgm.addEventListener("pause", paint);
+const unlock = () => { tryPlay(); removeEventListener("pointerdown", unlock); removeEventListener("keydown", unlock); };
+addEventListener("pointerdown", unlock); addEventListener("keydown", unlock);
+tryPlay(); paint();
+
+// Pause when you leave the page or app, resume when you come back (unless you muted it)
+let pausedByLeaving = false;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (!bgm.paused) { pausedByLeaving = true; bgm.pause(); }
+  } else if (pausedByLeaving && wantMusic) {
+    pausedByLeaving = false; bgm.play().catch(() => {});
+  }
+});
+
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
