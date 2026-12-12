@@ -83,10 +83,11 @@ for (let i = 0; i < N; i++) {
   const c = document.createElement("canvas"); c.width = c.height = SP;
   const g = c.getContext("2d"), h = 222 + 72 * i / (N - 1);
   const rg = g.createRadialGradient(SP/2, SP/2, 0, SP/2, SP/2, SP/2);
-  rg.addColorStop(0, `hsla(${h},100%,88%,1)`);
-  rg.addColorStop(.12, `hsla(${h},100%,68%,.9)`);
-  rg.addColorStop(.35, `hsla(${h},100%,52%,.32)`);
-  rg.addColorStop(1, `hsla(${h},100%,40%,0)`);
+  rg.addColorStop(0,   `hsla(${h},100%,58%,.62)`);
+  rg.addColorStop(.2,  `hsla(${h},100%,55%,.46)`);
+  rg.addColorStop(.45, `hsla(${h},100%,50%,.2)`);
+  rg.addColorStop(.7,  `hsla(${h},100%,45%,.06)`);
+  rg.addColorStop(1,   `hsla(${h},100%,40%,0)`);
   g.fillStyle = rg; g.fillRect(0, 0, SP, SP); sprites.push(c);
 }
 let W, H, dpr, orbs = [], bgGrad;
@@ -113,7 +114,7 @@ function frame(ms) {
   ctx.globalCompositeOperation = "lighter";
   for (const o of orbs) {
     const x = mod(o.x + off, orbs.cols) - M, y = mod(o.y - off, orbs.rows) - M;
-    const pulse = 1 + .4 * Math.sin(t * o.sp + o.ph) * (still ? 0 : 1), r = o.r * pulse * 1.8;
+    const pulse = 1 + .4 * Math.sin(t * o.sp + o.ph) * (still ? 0 : 1), r = o.r * pulse * 2.3;
     const f = (x / W + (1 - y / H)) / 2 * .8 + .1 + .12 * Math.sin(t * .25 + o.ph);
     ctx.globalAlpha = .55 + .25 * Math.sin(t * o.sp + o.ph);
     ctx.drawImage(sprites[Math.max(0, Math.min(N - 1, Math.round(f * (N - 1))))], x - r, y - r, r * 2, r * 2);
